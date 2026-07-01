@@ -1,26 +1,104 @@
-# Getting Started
+# Simple Hello World API
 
-### Reference Documentation
-For further reference, please consider the following sections:
+A simple Java-based HTTP API built with Spring Boot that returns a greeting message based on the first letter of a given name.
 
-* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
-* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/3.5.16/maven-plugin)
-* [Create an OCI image](https://docs.spring.io/spring-boot/3.5.16/maven-plugin/build-image.html)
-* [Spring Web](https://docs.spring.io/spring-boot/3.5.16/reference/web/servlet.html)
-* [SpringDoc OpenAPI](https://springdoc.org/)
+---
 
-### Guides
-The following guides illustrate how to use some features concretely:
+## Tech Stack
 
-* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
-* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
-* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
-* [SpringDoc OpenAPI](https://github.com/springdoc/springdoc-openapi-demos/)
+- Java 17
+- Spring Boot 3.5.6
+- Maven
+- Springdoc OpenAPI (Swagger UI)
+- JUnit 5 + Mockito
 
-### Maven Parent overrides
+---
 
-Due to Maven's design, elements are inherited from the parent POM to the project POM.
-While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
-To prevent this, the project POM contains empty overrides for these elements.
-If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
+## How to Run the Application
+
+### Prerequisites
+- Java 17 or later
+- Maven 3.6 or later
+
+### Steps
+
+1. Clone the repository
+```bash
+   git clone https://github.com/SachinthaDilshan96/simple-api.git
+   cd simple-api
+```
+
+2. Checkout the develop branch
+```bash
+   git checkout develop
+```
+
+3. Run the application
+```bash
+   mvn spring-boot:run
+```
+
+The application will start on `http://localhost:8080`
+
+---
+
+## API Usage
+
+### Endpoint
+GET /api/v1/simple-api/hello-world?name={name}
+
+### Examples
+
+**Valid name (A–M):**
+```bash
+curl "http://localhost:8080/api/v1/simple-api/hello-world?name=alice"
+```
+```json
+{
+  "message": "Hello Alice"
+}
+```
+
+**Invalid name (N–Z):**
+```bash
+curl "http://localhost:8080/api/v1/simple-api/hello-world?name=nancy"
+```
+```json
+{
+  "timestamp": "2024-01-15T10:30:00.000Z",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Invalid Input",
+  "path": "/api/v1/simple-api/hello-world"
+}
+```
+
+---
+
+## Swagger UI
+
+Once the application is running, visit:
+http://localhost:8080/swagger-ui/index.html#/ 
+
+## How to Run the Tests
+
+```bash
+mvn test
+```
+
+### Test Coverage
+
+| Test Class | What It Tests                                                         |
+|---|-----------------------------------------------------------------------|
+| `SayHelloServiceImplTest` | Tests related to Business logic and validation logic                  |
+| `SayHelloControllerTest` | Tests related to Controller layer status codes and response structure |
+
+## Assumptions
+
+- Names whose first letter is digits, special characters, symbols are treated as invalid and return `400 Bad Request`
+- Whitespace-only names are treated as missing and return `400 Bad Request`
+- Names are trimmed before processing - leading and trailing spaces are ignored (those spaces were assumed as typing mistakes)
+- The response name is always title-cased regardless of input casing — `"ALICE"`, `"alice"`, `"aLiCe"` all return `"Hello Alice"`
+- The boundary letters `M` (last of A–M) and `N` (first of N–Z) are treated strictly (N excluded) `M` returns 200, `N` returns 400
+
 
